@@ -1,0 +1,1125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/jpeg" href="/kolam-logo.jpg" />
+  <title>Kolam Studio AI</title>
+  <style>
+    :root {
+      --bg: #fdf8f3;
+      --surface: #ffffff;
+      --ink: #291811;
+      --ink-muted: #6b5349;
+      --terracotta: #7c2d12;
+      --terracotta-dark: #592017;
+      --terracotta-light: #7c3225;
+      --marigold: #d97706;
+      --marigold-soft: #fef3c7;
+      --border: rgba(120, 53, 15, 0.16);
+      --emerald-bg: #dcfce7;
+      --emerald-ink: #166534;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.45;
+    }
+
+    header {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--terracotta);
+      color: #fcd34d;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 18px;
+      color: #431407;
+    }
+
+    .brand p {
+      margin: 0;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--marigold-soft);
+      border: 1px solid #fcd34d;
+      color: #78350f;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .onboarding {
+      margin-top: 18px;
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .onboarding-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .onboarding-top h2 {
+      margin: 0;
+      font-size: 14px;
+      color: #431407;
+    }
+
+    .onboarding-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .step-tip {
+      background: #fff;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 12px;
+      color: var(--ink-muted);
+      border: 1px solid rgba(217, 119, 6, 0.2);
+    }
+
+    .step-tip strong {
+      display: block;
+      color: #92400e;
+      margin-bottom: 4px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 330px 1fr 300px;
+      gap: 20px;
+      padding: 20px 0 36px;
+      align-items: start;
+    }
+
+    @media (max-width: 1060px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    .card h2 {
+      margin: 0 0 6px;
+      font-size: 14px;
+      color: #431407;
+    }
+
+    .muted {
+      margin: 0;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .stack { display: flex; flex-direction: column; gap: 16px; }
+
+    .gen-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    input[type="text"], select {
+      border: 1px solid #d6d3d1;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-family: inherit;
+    }
+
+    input[type="text"] { flex: 1; }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      transition: background 0.15s, opacity 0.15s;
+    }
+
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--terracotta);
+      color: #fff;
+      padding: 9px 12px;
+      width: 100%;
+      margin-top: 10px;
+    }
+    .btn-primary:hover:not(:disabled) { background: #63220d; }
+
+    .btn-amber {
+      background: var(--marigold);
+      color: #fff;
+      padding: 9px 12px;
+      width: 100%;
+      margin-top: 10px;
+    }
+    .btn-amber:hover:not(:disabled) { background: #b45309; }
+
+    .gallery {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .pattern-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      background: #fff;
+      border: 1px solid #e7e5e4;
+      border-radius: 12px;
+      padding: 10px;
+    }
+
+    .pattern-item.active {
+      border-color: var(--marigold);
+      background: #fffbeb;
+    }
+
+    .pattern-meta h3 {
+      margin: 0;
+      font-size: 13px;
+      color: #431407;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pattern-meta p {
+      margin: 4px 0 0;
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    .badge-start {
+      background: var(--emerald-bg);
+      color: var(--emerald-ink);
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .badge-ai {
+      background: var(--marigold-soft);
+      color: #92400e;
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .step-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin: 12px 0;
+      font-size: 12px;
+      font-weight: 500;
+      color: #451a03;
+    }
+
+    .step-btns { display: flex; gap: 6px; shrink: 0; }
+    .step-btns button {
+      background: #fff;
+      border: 1px solid #fcd34d;
+      color: #78350f;
+      padding: 5px 10px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #fffbeb;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 10px;
+      margin-bottom: 14px;
+    }
+
+    .tool-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+
+    .tool-btn {
+      background: #fff;
+      color: #44403c;
+      border: 1px solid #e7e5e4;
+      padding: 6px 10px;
+    }
+    .tool-btn.on-amber { background: var(--marigold); color: #fff; border-color: var(--marigold); }
+    .tool-btn.on-rose { background: #9f1239; color: #fff; border-color: #9f1239; }
+    .tool-btn.on-green { background: #15803d; color: #fff; border-color: #15803d; }
+    .tool-btn.dark { background: #1c1917; color: #fff; border-color: #1c1917; }
+
+    .canvas-wrap {
+      display: flex;
+      justify-content: center;
+    }
+
+    canvas {
+      width: 100%;
+      max-width: 460px;
+      aspect-ratio: 1 / 1;
+      border-radius: 16px;
+      border: 4px solid rgba(67, 20, 7, 0.22);
+      box-shadow: 0 10px 25px rgba(89, 32, 23, 0.18);
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    .coach-box {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid #f5f5f4;
+      font-size: 12px;
+    }
+
+    .score-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .score-pill {
+      background: var(--emerald-bg);
+      color: var(--emerald-ink);
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .coach-quote {
+      background: #fffbeb;
+      border-radius: 10px;
+      padding: 10px;
+      margin: 0 0 10px;
+      color: #451a03;
+    }
+
+    .coach-list {
+      margin: 6px 0 10px;
+      padding-left: 16px;
+      color: var(--ink-muted);
+    }
+
+    .hide-btn {
+      background: transparent;
+      color: #92400e;
+      text-decoration: underline;
+      padding: 2px 6px;
+    }
+
+    .pill.connected {
+      background: var(--emerald-bg);
+      border-color: #86efac;
+      color: var(--emerald-ink);
+    }
+
+    .status-note {
+      margin-top: 8px;
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    .status-note.error {
+      color: #9f1239;
+    }
+
+    .attempts-box {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid #f5f5f4;
+    }
+
+    .attempts-box h3 {
+      margin: 0 0 8px;
+      font-size: 12px;
+      color: #431407;
+    }
+
+    .attempt-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: #fafaf9;
+      border: 1px solid #e7e5e4;
+      font-size: 11px;
+      margin-bottom: 6px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <div class="brand">
+        <img src="/kolam-logo.jpg" onerror="this.onerror=null;this.src='frontend/public/kolam-logo.jpg';" alt="Kolam Studio AI logo" style="width:40px;height:40px;border-radius:12px;object-fit:cover;box-shadow:0 1px 3px rgba(67,20,7,0.18);" />
+        <div>
+          <h1>Kolam Studio AI</h1>
+          <p>AI-Powered Pulli Kolam Studio · Gemini + SQLite</p>
+        </div>
+      </div>
+      <span id="apiStatusPill" class="pill">Checking AI Server…</span>
+    </div>
+  </header>
+
+  <div class="container">
+    <section id="onboarding" class="onboarding">
+      <div class="onboarding-top">
+        <h2>New to Kolam? Draw your first one in 3 easy steps — no experience needed!</h2>
+        <button class="hide-btn" id="hideTipsBtn" type="button">Hide tips</button>
+      </div>
+      <div class="onboarding-grid">
+        <div class="step-tip">
+          <strong>1. Pick a Picture</strong>
+          Start with <b>3×3 Mini Lotus</b> (just 9 dots) on the left.
+        </div>
+        <div class="step-tip">
+          <strong>2. Watch &amp; Trace</strong>
+          Click <b>Watch Demo</b> to see each step, then trace over the yellow dashed line.
+        </div>
+        <div class="step-tip">
+          <strong>3. Try Mirror Mode (1→4)</strong>
+          Turn on <b>Mirror Mode</b> to draw one corner and watch all 4 sides match!
+        </div>
+      </div>
+    </section>
+
+    <main class="layout">
+      <!-- Left: AI Generator + Picture Gallery -->
+      <aside class="stack">
+        <div class="card">
+          <h2>AI Kolam Picture Generator</h2>
+          <p class="muted">Type any beginner theme to preview a custom Pulli pattern.</p>
+          <form id="genForm">
+            <div class="gen-row">
+              <input id="themeInput" type="text" placeholder="e.g., Sun, Tulsi Leaf, Peacock" required />
+              <select id="gridSelect" aria-label="Grid size">
+                <option value="3">3×3</option>
+                <option value="5" selected>5×5</option>
+                <option value="7">7×7</option>
+              </select>
+            </div>
+            <button id="genSubmitBtn" class="btn-primary" type="submit">Generate Kolam with AI</button>
+            <p id="genStatus" class="status-note" style="display:none;"></p>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2 id="galleryHeading">Beginner Pulli Gallery (4)</h2>
+          <div id="gallery" class="gallery"></div>
+        </div>
+      </aside>
+
+      <!-- Center: Terracotta Canvas -->
+      <section class="card">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+          <div>
+            <h2 id="patternTitle" style="font-size:16px; margin-bottom:4px;">3×3 Mini Lotus</h2>
+            <p id="patternNote" class="muted"></p>
+          </div>
+          <span id="stepBadge" class="pill" style="white-space:nowrap;">Step 1 / 4</span>
+        </div>
+
+        <div class="step-banner">
+          <span id="stepInstruction">Step 1</span>
+          <div class="step-btns">
+            <button id="prevStepBtn" type="button">◀ Prev</button>
+            <button id="nextStepBtn" type="button">Next ▶</button>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="tool-group">
+            <button id="demoBtn" class="tool-btn" type="button">▶ Watch Demo</button>
+            <button id="guideBtn" class="tool-btn on-amber" type="button">Guide On</button>
+            <button id="mirrorBtn" class="tool-btn" type="button">Mirror Mode (1→4)</button>
+            <label style="font-size:11px; color:#57534e; display:flex; align-items:center; gap:4px;">
+              Chalk
+              <input id="brushRange" type="range" min="2" max="8" value="4" style="width:60px;" />
+            </label>
+          </div>
+          <div class="tool-group">
+            <button id="undoBtn" class="tool-btn" type="button">Undo</button>
+            <button id="clearBtn" class="tool-btn" type="button">Clear</button>
+            <button id="downloadBtn" class="tool-btn dark" type="button">PNG</button>
+          </div>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="kolamCanvas" width="460" height="460"></canvas>
+        </div>
+      </section>
+
+      <!-- Right: AI Drawing Coach -->
+      <aside class="card">
+        <h2>AI Drawing Coach</h2>
+        <p class="muted">Draw on the terracotta pad, then click below for live Gemini AI feedback.</p>
+        <button id="coachBtn" class="btn-amber" type="button">Check My Drawing</button>
+        <div id="coachOutput" class="coach-box" style="display:none;"></div>
+        <div id="attemptsBox" class="attempts-box" style="display:none;">
+          <h3>Recent Practice History</h3>
+          <div id="attemptsList"></div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    const API_BASE =
+      window.location.protocol === "file:" || window.location.port !== "4000"
+        ? "http://localhost:4000"
+        : "";
+    let serverOnline = false;
+
+    const PATTERNS = [
+      {
+        id: "lotus-3x3",
+        title: "3×3 Mini Lotus",
+        gridSize: 3,
+        description: "9-dot Pulli Kolam forming a blooming four-petal lotus.",
+        culturalNote: "Often drawn at dawn on small doorsteps to welcome peace.",
+        isAI: false,
+        steps: [
+          {
+            instruction: "Step 1: Draw a small diamond connecting the four outer middle dots.",
+            strokes: [[{x:1,y:0},{x:2,y:1},{x:1,y:2},{x:0,y:1},{x:1,y:0}]]
+          },
+          {
+            instruction: "Step 2: Loop smoothly across the top and bottom rows.",
+            strokes: [[{x:0,y:0},{x:1,y:0},{x:2,y:0}],[{x:0,y:2},{x:1,y:2},{x:2,y:2}]]
+          },
+          {
+            instruction: "Step 3: Connect the left and right edges to frame the lotus.",
+            strokes: [[{x:0,y:0},{x:0,y:1},{x:0,y:2}],[{x:2,y:0},{x:2,y:1},{x:2,y:2}]]
+          },
+          {
+            instruction: "Step 4: Add diagonal petal ribs from the corners toward the center.",
+            strokes: [
+              [{x:0,y:0},{x:0.65,y:0.65}],
+              [{x:2,y:0},{x:1.35,y:0.65}],
+              [{x:0,y:2},{x:0.65,y:1.35}],
+              [{x:2,y:2},{x:1.35,y:1.35}]
+            ]
+          }
+        ]
+      },
+      {
+        id: "star-5x5",
+        title: "5×5 Morning Star",
+        gridSize: 5,
+        description: "25-dot symmetrical star with crisp rays and an inner square.",
+        culturalNote: "Teaches 4-way balance—the foundation of festival Kolams.",
+        isAI: false,
+        steps: [
+          {
+            instruction: "Step 1: Draw the outer 4-point star connecting the top, right, bottom, and left tips.",
+            strokes: [[{x:2,y:0},{x:2.8,y:1.2},{x:4,y:2},{x:2.8,y:2.8},{x:2,y:4},{x:1.2,y:2.8},{x:0,y:2},{x:1.2,y:1.2},{x:2,y:0}]]
+          },
+          {
+            instruction: "Step 2: Draw the inner tilted square around the center dot.",
+            strokes: [[{x:2,y:1},{x:3,y:2},{x:2,y:3},{x:1,y:2},{x:2,y:1}]]
+          },
+          {
+            instruction: "Step 3: Add the four corner accents framing the star.",
+            strokes: [
+              [{x:0,y:1},{x:0,y:0},{x:1,y:0}],
+              [{x:3,y:0},{x:4,y:0},{x:4,y:1}],
+              [{x:4,y:3},{x:4,y:4},{x:3,y:4}],
+              [{x:1,y:4},{x:0,y:4},{x:0,y:3}]
+            ]
+          }
+        ]
+      },
+      {
+        id: "diya-5x5",
+        title: "5×5 Sacred Diya (Lamp)",
+        gridSize: 5,
+        description: "Traditional oil lamp with a glowing flame on a 5×5 dot grid.",
+        culturalNote: "Drawn during festivals of light to symbolize warmth and wisdom.",
+        isAI: false,
+        steps: [
+          {
+            instruction: "Step 1: Draw the wide base bowl of the lamp across the lower dots.",
+            strokes: [[{x:0,y:2},{x:4,y:2},{x:3,y:3},{x:1,y:3},{x:0,y:2}]]
+          },
+          {
+            instruction: "Step 2: Add the pedestal stand at the bottom row.",
+            strokes: [[{x:1,y:4},{x:2,y:3},{x:3,y:4},{x:1,y:4}]]
+          },
+          {
+            instruction: "Step 3: Draw the teardrop flame rising to the top center dot.",
+            strokes: [[{x:2,y:2},{x:1.5,y:1.1},{x:2,y:0},{x:2.5,y:1.1},{x:2,y:2}]]
+          },
+          {
+            instruction: "Step 4: Add two gentle light rays on either side of the flame.",
+            strokes: [[{x:1,y:0.7},{x:0.4,y:0.3}],[{x:3,y:0.7},{x:3.6,y:0.3}]]
+          }
+        ]
+      },
+      {
+        id: "butterfly-5x5",
+        title: "5×5 Garden Butterfly",
+        gridSize: 5,
+        description: "Playful symmetrical wings and antennae on a 5×5 dot grid.",
+        culturalNote: "Nature-inspired Kolams celebrate harmony with the garden.",
+        isAI: false,
+        steps: [
+          {
+            instruction: "Step 1: Draw the central body along the middle column.",
+            strokes: [[{x:2,y:1},{x:2,y:3.5}]]
+          },
+          {
+            instruction: "Step 2: Draw the upper left and upper right wings.",
+            strokes: [[{x:2,y:2},{x:0,y:0.5},{x:0,y:2},{x:2,y:2}],[{x:2,y:2},{x:4,y:0.5},{x:4,y:2},{x:2,y:2}]]
+          },
+          {
+            instruction: "Step 3: Draw the lower wings curving down to the bottom row.",
+            strokes: [[{x:2,y:2},{x:0.5,y:3.5},{x:1.5,y:4},{x:2,y:3}],[{x:2,y:2},{x:3.5,y:3.5},{x:2.5,y:4},{x:2,y:3}]]
+          },
+          {
+            instruction: "Step 4: Finish with two delicate antennae at the top.",
+            strokes: [[{x:2,y:1},{x:1.2,y:0}],[{x:2,y:1},{x:2.8,y:0}]]
+          }
+        ]
+      }
+    ];
+
+    let selected = PATTERNS[0];
+    let stepIndex = 0;
+    let showGuide = true;
+    let mirrorMode = false;
+    let brushWidth = 4;
+    let strokes = [];
+    let activeStroke = null;
+    let demoTimer = null;
+
+    const canvas = document.getElementById("kolamCanvas");
+    const ctx = canvas.getContext("2d");
+
+    function createPreviewSvg(pattern) {
+      const size = 68, pad = 10, inner = size - pad * 2;
+      const maxIdx = Math.max(1, pattern.gridSize - 1);
+      const toPx = (v) => (pad + (v / maxIdx) * inner).toFixed(1);
+      let dots = "";
+      for (let r = 0; r < pattern.gridSize; r++) {
+        for (let c = 0; c < pattern.gridSize; c++) {
+          dots += `<circle cx="${toPx(c)}" cy="${toPx(r)}" r="1.5" fill="rgba(255,250,240,0.55)" />`;
+        }
+      }
+      let lines = "";
+      pattern.steps.forEach((st) => {
+        st.strokes.forEach((poly) => {
+          if (poly.length < 2) return;
+          const pts = poly.map((p) => `${toPx(p.x)},${toPx(p.y)}`).join(" ");
+          lines += `<polyline points="${pts}" fill="none" stroke="#fffaf0" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />`;
+        });
+      });
+      return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" style="flex-shrink:0;border-radius:8px;background:#6e2c21;border:1px solid rgba(120,53,15,0.3)">${dots}${lines}</svg>`;
+    }
+
+    function renderGallery() {
+      const el = document.getElementById("gallery");
+      document.getElementById("galleryHeading").textContent = `Beginner Pulli Gallery (${PATTERNS.length})`;
+      el.innerHTML = "";
+      PATTERNS.forEach((p) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pattern-item" + (p.id === selected.id ? " active" : "");
+        btn.innerHTML = `
+          ${createPreviewSvg(p)}
+          <div class="pattern-meta">
+            <h3>
+              ${p.title}
+              ${p.id === "lotus-3x3" ? '<span class="badge-start">Start Here</span>' : ""}
+              ${p.isAI || p.isAIGenerated ? '<span class="badge-ai">AI</span>' : ""}
+            </h3>
+            <p>${p.description}</p>
+            <p style="color:#92400e;font-weight:600;">${p.gridSize}×${p.gridSize} Easy Dots (${p.gridSize * p.gridSize} dots) · ${p.steps.length} steps</p>
+          </div>
+        `;
+        btn.onclick = () => selectPattern(p);
+        el.appendChild(btn);
+      });
+    }
+
+    function selectPattern(p) {
+      stopDemo();
+      selected = p;
+      stepIndex = 0;
+      strokes = [];
+      activeStroke = null;
+      document.getElementById("coachOutput").style.display = "none";
+      updateHeader();
+      renderGallery();
+      drawCanvas();
+    }
+
+    function updateHeader() {
+      document.getElementById("patternTitle").textContent = selected.title;
+      document.getElementById("patternNote").textContent = selected.culturalNote;
+      document.getElementById("stepBadge").textContent = `Step ${stepIndex + 1} / ${selected.steps.length}`;
+      document.getElementById("stepInstruction").textContent = selected.steps[stepIndex]?.instruction || "";
+      document.getElementById("prevStepBtn").disabled = stepIndex === 0;
+      document.getElementById("nextStepBtn").disabled = stepIndex >= selected.steps.length - 1;
+    }
+
+    function drawCanvas() {
+      const w = canvas.width, h = canvas.height, pad = 54, inner = w - pad * 2;
+      const maxIdx = Math.max(1, selected.gridSize - 1);
+      const gridToPx = (pt) => ({ x: pad + (pt.x / maxIdx) * inner, y: pad + (pt.y / maxIdx) * inner });
+
+      const grad = ctx.createRadialGradient(w / 2, h / 2, 40, w / 2, h / 2, w * 0.72);
+      grad.addColorStop(0, "#7c3225");
+      grad.addColorStop(1, "#592017");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.strokeStyle = "rgba(251, 191, 36, 0.25)";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(12, 12, w - 24, h - 24);
+
+      for (let r = 0; r < selected.gridSize; r++) {
+        for (let c = 0; c < selected.gridSize; c++) {
+          const p = gridToPx({ x: c, y: r });
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 4.2, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(255, 250, 240, 0.85)";
+          ctx.fill();
+        }
+      }
+
+      if (showGuide) {
+        selected.steps.forEach((st, idx) => {
+          if (idx > stepIndex) return;
+          const isCurrent = idx === stepIndex;
+          ctx.save();
+          ctx.strokeStyle = isCurrent ? "rgba(251, 191, 36, 0.88)" : "rgba(255, 250, 240, 0.28)";
+          ctx.lineWidth = isCurrent ? 3.2 : 2.2;
+          ctx.setLineDash(isCurrent ? [7, 6] : []);
+          ctx.lineCap = "round";
+          ctx.lineJoin = "round";
+          st.strokes.forEach((poly) => {
+            if (poly.length < 2) return;
+            ctx.beginPath();
+            const s = gridToPx(poly[0]);
+            ctx.moveTo(s.x, s.y);
+            for (let i = 1; i < poly.length; i++) {
+              const pt = gridToPx(poly[i]);
+              ctx.lineTo(pt.x, pt.y);
+            }
+            ctx.stroke();
+          });
+          ctx.restore();
+        });
+      }
+
+      const drawPoly = (pts, width, mx, my) => {
+        if (pts.length < 2) return;
+        ctx.beginPath();
+        pts.forEach((pt, idx) => {
+          const px = (mx ? 1 - pt.x : pt.x) * w;
+          const py = (my ? 1 - pt.y : pt.y) * h;
+          if (idx === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        });
+        ctx.strokeStyle = "#fffaf0";
+        ctx.lineWidth = width;
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.stroke();
+      };
+
+      const all = activeStroke ? [...strokes, activeStroke] : strokes;
+      all.forEach((s) => {
+        drawPoly(s.points, s.width, false, false);
+        if (s.symmetry) {
+          drawPoly(s.points, s.width, true, false);
+          drawPoly(s.points, s.width, false, true);
+          drawPoly(s.points, s.width, true, true);
+        }
+      });
+    }
+
+    function getPt(e) {
+      const r = canvas.getBoundingClientRect();
+      return {
+        x: Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)),
+        y: Math.max(0, Math.min(1, (e.clientY - r.top) / r.height))
+      };
+    }
+
+    canvas.addEventListener("pointerdown", (e) => {
+      canvas.setPointerCapture(e.pointerId);
+      activeStroke = { points: [getPt(e)], width: brushWidth, symmetry: mirrorMode };
+      drawCanvas();
+    });
+    canvas.addEventListener("pointermove", (e) => {
+      if (!activeStroke) return;
+      activeStroke.points.push(getPt(e));
+      drawCanvas();
+    });
+    const endStroke = () => {
+      if (activeStroke && activeStroke.points.length > 1) strokes.push(activeStroke);
+      activeStroke = null;
+      drawCanvas();
+    };
+    canvas.addEventListener("pointerup", endStroke);
+    canvas.addEventListener("pointercancel", endStroke);
+
+    function stopDemo() {
+      if (demoTimer) clearInterval(demoTimer);
+      demoTimer = null;
+      const btn = document.getElementById("demoBtn");
+      btn.textContent = "▶ Watch Demo";
+      btn.classList.remove("on-green");
+    }
+
+    document.getElementById("demoBtn").onclick = () => {
+      if (demoTimer) { stopDemo(); return; }
+      if (stepIndex >= selected.steps.length - 1) stepIndex = 0;
+      updateHeader();
+      drawCanvas();
+      const btn = document.getElementById("demoBtn");
+      btn.textContent = "■ Stop Demo";
+      btn.classList.add("on-green");
+      demoTimer = setInterval(() => {
+        if (stepIndex + 1 >= selected.steps.length) { stopDemo(); return; }
+        stepIndex++;
+        updateHeader();
+        drawCanvas();
+      }, 1700);
+    };
+
+    document.getElementById("guideBtn").onclick = (e) => {
+      showGuide = !showGuide;
+      e.target.textContent = showGuide ? "Guide On" : "Guide Off";
+      e.target.classList.toggle("on-amber", showGuide);
+      drawCanvas();
+    };
+
+    document.getElementById("mirrorBtn").onclick = (e) => {
+      mirrorMode = !mirrorMode;
+      e.target.classList.toggle("on-rose", mirrorMode);
+    };
+
+    document.getElementById("brushRange").oninput = (e) => { brushWidth = Number(e.target.value); };
+    document.getElementById("undoBtn").onclick = () => { strokes.pop(); drawCanvas(); };
+    document.getElementById("clearBtn").onclick = () => { strokes = []; drawCanvas(); };
+    document.getElementById("downloadBtn").onclick = () => {
+      const a = document.createElement("a");
+      a.download = `${selected.id}-kolam.png`;
+      a.href = canvas.toDataURL("image/png");
+      a.click();
+    };
+
+    document.getElementById("prevStepBtn").onclick = () => {
+      if (stepIndex > 0) { stepIndex--; updateHeader(); drawCanvas(); }
+    };
+    document.getElementById("nextStepBtn").onclick = () => {
+      if (stepIndex < selected.steps.length - 1) { stepIndex++; updateHeader(); drawCanvas(); }
+    };
+
+    document.getElementById("hideTipsBtn").onclick = () => {
+      document.getElementById("onboarding").style.display = "none";
+    };
+
+    function setGenStatus(msg, isError = false) {
+      const el = document.getElementById("genStatus");
+      if (!msg) { el.style.display = "none"; return; }
+      el.textContent = msg;
+      el.className = isError ? "status-note error" : "status-note";
+      el.style.display = "block";
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function renderCoachFeedback(feedback, source) {
+      const out = document.getElementById("coachOutput");
+      const badgeText = source === "gemini" ? "Gemini AI" : source === "demo" ? "Server Demo" : "Offline Fallback";
+      const strengths = Array.isArray(feedback.strengths) ? feedback.strengths : [];
+      const tips = Array.isArray(feedback.tips) ? feedback.tips : [];
+      out.style.display = "block";
+      out.innerHTML = `
+        <div class="score-row">
+          <b>Symmetry &amp; Flow Score</b>
+          <span class="score-pill">${escapeHtml(feedback.score)} / 100 · ${badgeText}</span>
+        </div>
+        <p class="coach-quote">${escapeHtml(feedback.encouragement || "")}</p>
+        <b>What Looks Great</b>
+        <ul class="coach-list">
+          ${strengths.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}
+        </ul>
+        <b>Next Practice Tips</b>
+        <ul class="coach-list">
+          ${tips.map((t) => `<li>${escapeHtml(t)}</li>`).join("")}
+        </ul>
+      `;
+    }
+
+    function renderAttempts(attempts) {
+      const box = document.getElementById("attemptsBox");
+      const list = document.getElementById("attemptsList");
+      if (!Array.isArray(attempts) || attempts.length === 0) {
+        box.style.display = "none";
+        return;
+      }
+      box.style.display = "block";
+      list.innerHTML = attempts
+        .slice(0, 5)
+        .map(
+          (a) => `
+            <div class="attempt-item">
+              <span>${escapeHtml(a.patternTitle || a.patternId)}</span>
+              <span class="score-pill">${escapeHtml(a.feedback?.score ?? "-")} / 100</span>
+            </div>
+          `
+        )
+        .join("");
+    }
+
+    async function loadServerData() {
+      const pill = document.getElementById("apiStatusPill");
+      try {
+        const healthRes = await fetch(`${API_BASE}/api/health`);
+        if (!healthRes.ok) throw new Error("Health check failed");
+        serverOnline = true;
+        pill.textContent = "AI + SQLite Connected";
+        pill.classList.add("connected");
+
+        const [pRes, aRes] = await Promise.all([
+          fetch(`${API_BASE}/api/patterns`),
+          fetch(`${API_BASE}/api/attempts`),
+        ]);
+        if (pRes.ok) {
+          const pJson = await pRes.json();
+          if (Array.isArray(pJson.patterns) && pJson.patterns.length > 0) {
+            PATTERNS.splice(0, PATTERNS.length, ...pJson.patterns);
+            selected = PATTERNS[0];
+            stepIndex = 0;
+            renderGallery();
+            updateHeader();
+            drawCanvas();
+          }
+        }
+        if (aRes.ok) {
+          const aJson = await aRes.json();
+          renderAttempts(aJson.attempts);
+        }
+      } catch {
+        serverOnline = false;
+        pill.textContent = "Offline Fallback (Start server on :4000)";
+        pill.classList.remove("connected");
+      }
+    }
+
+    document.getElementById("genForm").onsubmit = async (e) => {
+      e.preventDefault();
+      const theme = document.getElementById("themeInput").value.trim();
+      const g = Number(document.getElementById("gridSelect").value);
+      if (!theme) return;
+
+      const btn = document.getElementById("genSubmitBtn");
+      btn.disabled = true;
+      btn.textContent = "Generating with AI…";
+      setGenStatus("");
+
+      try {
+        const res = await fetch(`${API_BASE}/api/patterns/generate`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ theme, gridSize: g }),
+        });
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({}));
+          throw new Error(err.error || "Failed to generate Kolam pattern");
+        }
+        const data = await res.json();
+        serverOnline = true;
+        document.getElementById("apiStatusPill").textContent = "AI + SQLite Connected";
+        document.getElementById("apiStatusPill").classList.add("connected");
+
+        PATTERNS.unshift(data.pattern);
+        document.getElementById("themeInput").value = "";
+        selectPattern(data.pattern);
+        setGenStatus(
+          data.source === "gemini"
+            ? "Generated live with Gemini AI and saved to SQLite."
+            : "Generated in server demo mode (add GEMINI_API_KEY in server/.env for live Gemini)."
+        );
+      } catch (err) {
+        const mid = Math.floor(g / 2), max = g - 1;
+        const fallbackPattern = {
+          id: `ai-${Date.now()}`,
+          title: `${g}×${g} ${theme}`,
+          gridSize: g,
+          description: `Beginner ${g}×${g} Pulli Kolam inspired by "${theme}".`,
+          culturalNote: "Offline fallback: start the Node server on port 4000 for Gemini AI.",
+          isAI: true,
+          steps: [
+            {
+              instruction: `Step 1: Draw the center diamond around the middle dot (${mid}, ${mid}).`,
+              strokes: [[{x:mid,y:0},{x:max,y:mid},{x:mid,y:max},{x:0,y:mid},{x:mid,y:0}]]
+            },
+            {
+              instruction: "Step 2: Add symmetrical corner petals framing the motif.",
+              strokes: [
+                [{x:0,y:1},{x:0,y:0},{x:1,y:0}],
+                [{x:max-1,y:0},{x:max,y:0},{x:max,y:1}],
+                [{x:max,y:max-1},{x:max,y:max},{x:max-1,y:max}],
+                [{x:1,y:max},{x:0,y:max},{x:0,y:max-1}]
+              ]
+            }
+          ]
+        };
+        PATTERNS.unshift(fallbackPattern);
+        document.getElementById("themeInput").value = "";
+        selectPattern(fallbackPattern);
+        setGenStatus(err?.message || "Server offline — used local fallback pattern.", true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Generate Kolam with AI";
+      }
+    };
+
+    document.getElementById("coachBtn").onclick = async () => {
+      const btn = document.getElementById("coachBtn");
+      btn.disabled = true;
+      btn.textContent = "Analyzing Drawing…";
+
+      try {
+        const imageDataUrl = canvas.toDataURL("image/png");
+        const res = await fetch(`${API_BASE}/api/coach`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            imageDataUrl,
+            patternId: selected.id,
+            patternTitle: selected.title,
+            gridSize: selected.gridSize,
+          }),
+        });
+        if (!res.ok) throw new Error("Coach request failed");
+        const data = await res.json();
+        renderCoachFeedback(data.feedback, data.source);
+
+        const aRes = await fetch(`${API_BASE}/api/attempts`);
+        if (aRes.ok) {
+          const aJson = await aRes.json();
+          renderAttempts(aJson.attempts);
+        }
+      } catch {
+        const score = strokes.length === 0 ? 72 : Math.min(96, 80 + strokes.length * 2);
+        renderCoachFeedback(
+          {
+            score,
+            encouragement:
+              strokes.length === 0
+                ? "Draw a few lines on the terracotta canvas first, then check again!"
+                : "Great start! Start the Node server on port 4000 for live Gemini vision feedback.",
+            strengths: [
+              `Clean centering on the ${selected.gridSize}×${selected.gridSize} dot grid.`,
+              "Steady stroke contrast against the terracotta background.",
+            ],
+            tips: [
+              "Try Mirror Mode (1→4) to practice balanced corner loops.",
+              "Connect the end of each loop cleanly back to its starting dot.",
+            ],
+          },
+          "offline"
+        );
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Check My Drawing";
+      }
+    };
+
+    renderGallery();
+    updateHeader();
+    drawCanvas();
+    loadServerData();
+  </script>
+</body>
+</html>

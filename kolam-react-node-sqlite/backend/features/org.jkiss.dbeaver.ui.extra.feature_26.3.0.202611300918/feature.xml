@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feature
+      id="org.jkiss.dbeaver.ui.extra.feature"
+      label="DBeaver Desktop UI Extras"
+      version="26.3.0.202611300918"
+      provider-name="DBeaver Corp">
+
+   <copyright>DBeaver Corp and others</copyright>
+
+   <plugin id="org.jkiss.dbeaver.tasks.ui" version="1.0.170.202611300918" />
+   <plugin id="org.jkiss.dbeaver.tasks.ui.view" version="1.0.141.202611300918" />
+   <plugin id="org.jkiss.dbeaver.tasks.native.ui" version="1.0.170.202611300918" />
+   <plugin id="org.jkiss.dbeaver.tasks.sql.ui" version="1.0.158.202611300918" />
+   <plugin id="org.jkiss.dbeaver.ui.config.migration" version="2.1.255.202611300918" />
+   <plugin id="org.jkiss.dbeaver.cmp.simple.ui" version="6.0.188.202611300918" />
+   <plugin id="org.jkiss.dbeaver.ui.dashboard" version="1.0.189.202611300918" />
+   <plugin id="org.jkiss.dbeaver.ui.editors.locks" version="1.0.237.202611300918" />
+
+</feature>

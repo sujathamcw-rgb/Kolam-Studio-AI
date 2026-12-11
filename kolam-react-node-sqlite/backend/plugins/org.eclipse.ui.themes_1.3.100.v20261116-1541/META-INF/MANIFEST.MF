@@ -1,0 +1,85 @@
+Manifest-Version: 1.0
+Created-By: Maven Archiver 3.6.6
+Build-Jdk-Spec: 25
+Bundle-ManifestVersion: 2
+Bundle-Name: %Plugin.name
+Bundle-SymbolicName: org.eclipse.ui.themes;singleton:=true
+Bundle-Version: 1.3.100.v20261116-1541
+Bundle-Vendor: %Plugin.providerName
+Bundle-Localization: plugin
+Require-Bundle: org.eclipse.e4.ui.css.swt.theme
+Eclipse-BundleShape: dir
+Automatic-Module-Name: org.eclipse.ui.themes
+Eclipse-SourceReferences: scm:git:https://github.com/eclipse-platform/ec
+ lipse.platform.ui.git;path="bundles/org.eclipse.ui.themes";tag="I202611
+ 16-2300";commitId=d0e3468c03ce104bdce3e9cad23c1def683b08fe
+
+Name: about.html
+SHA-256-Digest: 7mbS+ztMDS7S5/aYvJ7U49bPd/pcr0CtAylhJdsaxfA=
+
+Name: plugin.xml
+SHA-256-Digest: rfWlnwI/VGVjNMF+8bO6zPjwKduj4yjmRW2FzkzIyTM=
+
+Name: css/dark/e4-dark_globalstyle.css
+SHA-256-Digest: d5ktCxaMnyLeD+0PVf7eCMFkCxw3CTGSaK9EPoy2IiQ=
+
+Name: css/e4_default_gtk.css
+SHA-256-Digest: EqO2JC4K6xtINAkwzCJhkkNV6Q/Me7NL25+q/FjIQdw=
+
+Name: css/e4-dark_mac1013.css
+SHA-256-Digest: fxFQayDyLytTN4SGxrVLtRyGztZXFnv/6mJuVwT7U4E=
+
+Name: css/e4-dark_mac.css
+SHA-256-Digest: lVbMGHtVnzVtgII6BcVJOZlhwWl02leX8FxCMG7vFro=
+
+Name: css/e4_basestyle.css
+SHA-256-Digest: 5E2YN5nl+9XyPqbfPV4xUQVXyqkcCrYjuHdURgclvr8=
+
+Name: css/dark/e4-dark-drag-styling.css
+SHA-256-Digest: CpVbMnCWOWI7RhPFVxGu5f2FEnR3KsQK4ZicLke7MUE=
+
+Name: css/e4-dark_linux.css
+SHA-256-Digest: 8kotFNxPf9eF2HiIA7YyzEGeswrQd502cJTz/z53Smo=
+
+Name: css/light/e4-light-drag-styling.css
+SHA-256-Digest: AdSCYPhnajWTrtsO6QDI4GrA8B5QlA/pvTFw/h7lJ4E=
+
+Name: css/e4-dark_win.css
+SHA-256-Digest: VS93iSr9LQMQiNQXY3/EarehIR0AN4wmTAepq19rWj0=
+
+Name: css/dark/e4-dark_ide_colorextensions.css
+SHA-256-Digest: naJpd06onKiG1e+udYg8IapBBLz0nHa8xGQV1HAbkPk=
+
+Name: css/e4_default_win.css
+SHA-256-Digest: hYka3QH2on+OG1dY/S2SCUqsdMIedXb1m+DmKrXL37I=
+
+Name: css/light/e4-light_partstyle.css
+SHA-256-Digest: dPicPIaZiolZj5HYOLTvH+VTqkYhi5Y+e2a8NQ4xCqI=
+
+Name: css/light/e4-light_ide_colorextensions.css
+SHA-256-Digest: 43Gjj4xmisnGaEjaZwwhJ/Ju6UBfOtabsK643tTauac=
+
+Name: css/light/e4-light_globalstyle.css
+SHA-256-Digest: H7s9X4elLdjUJyGcx4mbk4vd0ClGJ4xwGbS45+ajGqw=
+
+Name: css/dark/e4-dark_tabstyle.css
+SHA-256-Digest: Ivq0XktCAto0m0b438H5r6XT/SqfMuqL+ltNtsRIYnI=
+
+Name: plugin.properties
+SHA-256-Digest: be6MIBE6FUDD/BG2Ag0s+7jrS/DQwTZ2P8dpl9nq8GM=
+
+Name: css/dark/e4-dark_preferencestyle.css
+SHA-256-Digest: yyWISWQOpnPI9lYCM3HdoW1C4U7KC36ij3v3G21KC8E=
+
+Name: css/light/e4-light_tabstyle.css
+SHA-256-Digest: htwhuqO/6Le9hWB2QRQlt82iIlw6xJJx+1b5aS4hL+8=
+
+Name: css/common/e4_globalstyle.css
+SHA-256-Digest: SubRtS54fATXX0m4NCDH1aPdA33pkrn3cL4JSnILcEc=
+
+Name: css/dark/e4-dark_partstyle.css
+SHA-256-Digest: uBG1ErgU2PFz2t/vYy4KbFIgh5NyQLs8PQav0Bp/JJg=
+
+Name: css/e4_default_mac.css
+SHA-256-Digest: QiEZs3SGa+hLsL/lBf/9OMK5AWHPHD8BKwgoIjmoPjA=
+

@@ -1,0 +1,6 @@
+name=DBeaver
+id=org.jkiss.dbeaver.product
+version=26.3.0
+snapshot=26.3.0-202611300918
+branch=26.3.0
+commit=1ae0bc3

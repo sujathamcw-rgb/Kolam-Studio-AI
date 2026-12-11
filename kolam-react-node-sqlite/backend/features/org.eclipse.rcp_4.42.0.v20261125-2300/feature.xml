@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feature
+      id="org.eclipse.rcp"
+      label="%featureName"
+      version="4.42.0.v20261125-2300"
+      provider-name="%providerName"
+      plugin="org.eclipse.rcp">
+
+   <description>
+      %description
+   </description>
+
+   <copyright>
+      %copyright
+   </copyright>
+
+   <license url="%licenseURL">
+      %license
+   </license>
+
+   <includes
+         id="org.eclipse.e4.rcp"
+         version="4.42.0.v20261118-0924"/>
+
+   <plugin
+         id="org.eclipse.help"
+         version="3.11.300.v20261023-0640"/>
+
+   <plugin
+         id="org.eclipse.ui"
+         version="3.210.0.v20261103-1321"/>
+
+   <plugin
+         id="org.eclipse.ui.workbench"
+         version="3.141.0.v20261104-1024"/>
+
+   <plugin
+         id="org.eclipse.update.configurator"
+         version="3.5.1200.v20260831-0701"/>
+
+   <plugin
+         id="org.eclipse.rcp"
+         version="4.42.0.v20261125-2300"/>
+
+   <plugin
+         id="org.eclipse.ui.cocoa"
+         os="macosx"
+         ws="cocoa"
+         version="1.3.600.v20260902-1129"/>
+
+</feature>

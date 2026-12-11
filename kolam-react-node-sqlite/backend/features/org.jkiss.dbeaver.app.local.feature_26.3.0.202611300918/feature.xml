@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Base for standalone applications. Includes minimum set of plugins -->
+<feature
+        id="org.jkiss.dbeaver.app.local.feature"
+        label="DBeaver Local Standalone Application"
+        version="26.3.0.202611300918"
+        provider-name="DBeaver Corp">
+
+    <copyright>DBeaver Corp and others</copyright>
+
+    <!-- Quick search. Includes minimized ant bundle. No included in non-local as it uses local FS. -->
+    <plugin id="org.eclipse.text.quicksearch" version="1.4.0.v20261010-1449"/>
+    <plugin id="org.jkiss.dbeaver.ui.statistics" version="1.0.88.202611300918" />
+
+</feature>
